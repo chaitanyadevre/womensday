@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women's Day: A Tribute to Wisdom</title>
+    <style>
+        /* --- CSS Reset --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- Custom Properties (Variables) --- */
+        :root {
+            /* Palette: Rose Gold, Indigo, Cream */
+            --bg-page: #fefcf8;
+            --primary: #c98e8c; /* Soft Rose Gold */
+            --primary-dark: #b17876;
+            --secondary: #4a3c61; /* Indigo */
+            --accent: #f4dcd1; /* Pale Peach Accent */
+            --text-main: #333333;
+            --text-light: #fefcf8;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --font-display: 'Merriweather', serif; /* Elegant, Wise */
+            --font-body: 'Lora', serif;
+        }
+
+        /* --- Typography (Google Fonts) --- */
+        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Merriweather:wght@700&display=swap');
+
+        /* --- Body & Layout --- */
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+            line-height: 1.6;
+            overflow-x: hidden; /* Prevents initial horizontal scroll from animations */
+        }
+
+        /* ============================================================ */
+        /* --- NEW ANIMATION KEYFRAMES --- */
+        /* ============================================================ */
+
+        /* Animation for the content blocks: a sequential fade-in and subtle unfold */
+        @keyframes cardOpenContent {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scaleY(0.8);
+                filter: blur(5px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scaleY(1);
+                filter: blur(0);
+            }
+        }
+
+        /* A distinct slide-in for the main left visual section */
+        @keyframes leftOpen {
+            0% {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ============================================================ */
+        /* --- EXISTING & MODIFIED STYLES --- */
+        /* ============================================================ */
+
+        /* --- The Main Card Container --- */
+        .wise-card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 900px;
+            overflow: hidden; /* Contains children and shadows */
+            display: flex;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        /* Subtle interactive lift on hover, complementing the open animation */
+        .wise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 45px rgba(201, 142, 140, 0.2);
+        }
+
+        /* --- Card Inner Sections --- */
+        .card-visual {
+            flex: 1 1 45%;
+            background-color: var(--secondary);
+            color: var(--text-light);
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            
+            /* Apply slide-in animation on load */
+            animation: leftOpen 0.8s ease-out both;
+        }
+
+        /* Floral ornament pattern overlay */
+        .card-visual::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><g fill="%23FFFFFF" fill-opacity="0.04"><circle cx="10" cy="10" r="2"/><circle cx="90" cy="90" r="2"/><circle cx="90" cy="10" r="2"/><circle cx="10" cy="90" r="2"/><path d="M50 30 a10 10 0 0 1 20 0 a10 10 0 0 1 -20 0 z"/><path d="M50 70 a10 10 0 0 1 -20 0 a10 10 0 0 1 20 0 z"/><path d="M30 50 a10 10 0 0 1 0 -20 a10 10 0 0 1 0 20 z"/><path d="M70 50 a10 10 0 0 1 0 20 a10 10 0 0 1 0 -20 z"/></g></svg>');
+            opacity: 0.6;
+            z-index: 1;
+        }
+
+        /* Content inside the visual section must be above the ornament */
+        .visual-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-wisdom {
+            flex: 1 1 55%;
+            padding: 3rem 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* --- Titles --- */
+        h1, h2 {
+            font-family: var(--font-display);
+            font-weight: 700;
+        }
+
+        .main-title {
+            color: var(--accent);
+            font-size: 2rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .sub-title {
+            color: var(--text-light);
+            font-size: 1.25rem;
+            font-weight: 400;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        /* ============================================================ */
+        /* --- TARGETING CONTENT FOR OPEN ANIMATION --- */
+        /* ============================================================ */
+
+        .wisdom-header {
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 1rem;
+            margin-bottom: 2.5rem;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            
+            /* Initial state for animation */
+            opacity: 0;
+            
+            /* Apply the animation with sequential delays */
+            animation: cardOpenContent 0.8s ease-out both;
+            animation-delay: 0.2s;
+        }
+
+        /* --- The Main Body Content (Wisdom) --- */
+        .wisdom-text {
+            font-size: 1.125rem;
+            color: var(--text-main);
+            margin-bottom: 2.5rem;
+            
+            /* Apply animation with longer delay */
+            animation: cardOpenContent 0.8s ease-out both;
+            animation-delay: 0.6s;
+        }
+
+        .wisdom-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Accent text style */
+        .highlight {
+            color: var(--primary-dark);
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+        }
+        
+        /* Subtle underline for highlights */
+        .highlight::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: -2px;
+            width: 100%; height: 2px;
+            background-color: var(--accent);
+            opacity: 0.5;
+        }
+
+        /* --- The Quote Section --- */
+        .wisdom-quote {
+            background-color: #fef8f5; /* Light peach tint */
+            border-left: 5px solid var(--primary);
+            padding: 1.5rem 2rem;
+            margin-top: auto;
+            border-radius: 4px 10px 10px 4px;
+            
+            /* Apply animation with longest delay for the 'reveal' */
+            animation: cardOpenContent 0.8s ease-out both;
+            animation-delay: 1.0s;
+        }
+
+        .wisdom-quote p {
+            font-style: italic;
+            color: var(--secondary);
+            font-size: 1.15rem;
+            position: relative;
+        }
+
+        /* Open quote symbol */
+        .wisdom-quote p::before {
+            content: '“';
+            font-family: serif;
+            font-size: 4rem;
+            color: var(--primary);
+            opacity: 0.3;
+            position: absolute;
+            top: -1.5rem;
+            left: -1rem;
+        }
+
+        .wisdom-quote cite {
+            display: block;
+            margin-top: 0.75rem;
+            font-style: normal;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--primary-dark);
+            text-align: right;
+        }
+
+        /* --- A Final 'Wise' Icon --- */
+        .wise-symbol {
+            position: absolute;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            color: var(--accent);
+            font-size: 1.5rem;
+            opacity: 0.5;
+        }
+
+        /* --- Media Queries (Responsiveness) --- */
+        /* For tablets/smaller laptops */
+        @media (max-width: 850px) {
+            .wise-card {
+                flex-direction: column; /* Stack sections vertically */
+                max-width: 500px;
+            }
+
+            .card-visual {
+                flex: 0 0 auto;
+                padding: 2.5rem 2rem;
+                text-align: center;
+                animation: none; /* Disable slide-in in stacked view */
+                transform: translateX(0); /* Reset visual for stack */
+            }
+
+            .card-wisdom {
+                flex: 1 0 auto;
+                padding: 2.5rem 2rem;
+            }
+            
+            .wisdom-header {
+                font-size: 1.35rem;
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        /* For phones */
+        @media (max-width: 500px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .wise-card {
+                border-radius: 12px;
+            }
+
+            .card-visual {
+                padding: 2rem 1.5rem;
+            }
+            
+            .main-title {
+                font-size: 1.75rem;
+            }
+            
+            .wisdom-header {
+                font-size: 1.2rem;
+                margin-bottom: 1.25rem;
+            }
+            
+            .wisdom-text {
+                font-size: 1.05rem;
+            }
+            
+            .wisdom-quote {
+                padding: 1.25rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <article class="wise-card">
+
+        <section class="card-visual">
+            <div class="visual-content">
+                <h1 class="main-title">Happy Women’s Day To PrabhaKriti</h1>
+                <h2 class="sub-title">March 8 • Celebrating the Light Within</h2>
+            </div>
+            <span class="wise-symbol" aria-hidden="true">&#10043;</span> </section>
+
+        <section class="card-wisdom">
+            <div>
+                <h2 class="wisdom-header">To the Architects of Tomorrow</h2>
+                
+                <div class="wisdom-text">
+                    <p>
+                         <span class="highlight">Astrong woman stands up for herself. A stronger woman stands up for everybody else.
+                    </p>
+                    <p>
+                        Today, we honor not just achievements, but the <span class="highlight">profound resilience</span> that allows you to nurture, lead, and persevere, transforming challenges into foundations for hope.
+                    </p>
+                </div>
+            </div>
+
+            <blockquote class="wisdom-quote">
+                <p>YOU ARE STRONG, YOU ARE POWERFUL, AND YOU ARE AMAZING!.</p>
+                
+            </blockquote>
+
+        </section>
+
+    </article>
+
+</body>
+
+</html>
